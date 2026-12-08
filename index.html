@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A complete career track from foundations to staff engineer: frontend, backend, databases, cloud, system design, caching, security, AI and agents.">
+<title>Full Track Engineer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}
+
+/* Layout: sticky phase rail on the left, phases stacked on the right; each module is a collapsible card with a topic checklist, a build, and a measurable target. */
+:root{
+  --bg:#f5f6f4; --surface:#ffffff; --sunk:#eceeea; --fg:#18201d; --muted:#5b6862; --line:#d8ddd8;
+  --accent:#0f6e5c; --accent-soft:#d6ece6; --warm:#b4561f; --done:#2f7d3b;
+  --f-display:"Space Grotesk",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614; --surface:#182019; --sunk:#0d1210; --fg:#e4ebe7; --muted:#97a69f; --line:#2a3530;
+  --accent:#4fc2a8; --accent-soft:#1c3a33; --warm:#e08a55; --done:#6cc47a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614; --surface:#182019; --sunk:#0d1210; --fg:#e4ebe7; --muted:#97a69f; --line:#2a3530;
+  --accent:#4fc2a8; --accent-soft:#1c3a33; --warm:#e08a55; --done:#6cc47a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.45rem;font-weight:600}
+h3{font-size:1.05rem;font-weight:600}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+header.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--line)}
+header.top p{max-width:64ch;color:var(--muted);margin:10px 0 0}
+.overall{min-width:220px;text-align:right}
+.overall .pct{font-family:var(--f-display);font-size:2.6rem;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}
+.overall .sub{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.sync{font-family:var(--f-mono);font-size:.72rem;color:var(--muted);margin-top:6px}
+@media (max-width:700px){header.top{grid-template-columns:1fr}.overall{text-align:left}}
+
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 6px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.level b{font-family:var(--f-display);display:block}
+.level span{font-size:.85rem;color:var(--muted)}
+@media (max-width:820px){.levels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.method{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 26px}
+.method div{padding:12px 14px;border-left:3px solid var(--accent);background:var(--sunk);border-radius:0 6px 6px 0;font-size:.9rem}
+.method b{font-family:var(--f-display)}
+@media (max-width:820px){.method{grid-template-columns:1fr}}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar input[type=search]{flex:1 1 220px;min-width:0;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg);font:inherit}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 13px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+nav.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 14px);display:flex;flex-direction:column;gap:4px}
+nav.rail a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center;text-decoration:none;color:var(--fg);padding:8px 10px;border-radius:6px;font-size:.88rem}
+nav.rail a:hover{background:var(--sunk)}
+nav.rail .bar{grid-column:1/-1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+nav.rail .bar i{display:block;height:100%;background:var(--accent)}
+nav.rail small{font-family:var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.layout{grid-template-columns:1fr}nav.rail{position:static;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
+
+section.phase{margin-bottom:38px;scroll-margin-top:16px}
+.phase-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;margin-bottom:6px}
+.phase-head .when{font-family:var(--f-mono);font-size:.78rem;color:var(--warm)}
+.phase-intro{color:var(--muted);max-width:70ch;margin:0 0 14px}
+
+details.mod{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+details.mod>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px}
+details.mod>summary::-webkit-details-marker{display:none}
+.mod-title{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mod-title .why{font-size:.86rem;color:var(--muted)}
+.ring{font-family:var(--f-mono);font-size:.8rem;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.ring.full{color:var(--done);font-weight:500}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:4px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:2px}
+.tag.hot{background:color-mix(in srgb,var(--warm) 18%,transparent);color:var(--warm)}
+.mod-body{padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:760px){.mod-body{grid-template-columns:1fr}}
+ul.topics{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+ul.topics label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;align-items:start;padding:5px 6px;border-radius:5px;cursor:pointer}
+ul.topics label:hover{background:var(--sunk)}
+ul.topics input{margin:3px 0 0;accent-color:var(--accent);width:16px;height:16px}
+ul.topics input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.side{display:flex;flex-direction:column;gap:12px;font-size:.9rem}
+.box{background:var(--sunk);border-radius:6px;padding:10px 12px}
+.box .eyebrow{display:block;margin-bottom:4px}
+.box.metric{border:1px dashed var(--accent);background:transparent}
+.box ul{margin:0;padding-left:18px}
+.hidden-by-filter{display:none}
+
+details.paths{margin:0 0 14px;border:1px dashed var(--line);border-radius:8px;background:var(--sunk)}
+details.paths>summary{cursor:pointer;padding:10px 14px;font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:4px 14px 14px;font-size:.86rem}
+.src{min-width:0}
+.src ul{margin:4px 0 0;padding-left:16px;display:grid;gap:3px}
+.src small{color:var(--muted)}
+.capstone{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin:0 0 30px}
+.capstone ol{margin:10px 0 0;padding-left:20px;display:grid;gap:4px}
+.capstone ol b{font-family:var(--f-display)}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){nav.rail .bar i{transition:width .3s ease}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Career track · junior to staff · 2026–2027 market</div>
+      <h1>Full Track Engineer</h1>
+      <p>One path through everything a modern product engineer is hired for: fundamentals, frontend and UX, backend and data, cloud and delivery, scale, security, AI and agents, and the people skills that make you senior. Tick topics as you learn them. Your progress is saved.</p>
+    </div>
+    <div class="overall">
+      <div class="pct" id="pct">0%</div>
+      <div class="sub" id="count">0 of 0 topics</div>
+      <div class="sync" id="sync">Loading your progress…</div>
+    </div>
+  </header>
+
+  <div class="levels" aria-label="Career levels">
+    <div class="level"><b>Junior</b><span>Phases 0–1 and the basics of 2. Ships features with guidance.</span></div>
+    <div class="level"><b>Mid-level</b><span>Phases 0–3. Owns a feature end to end, in production.</span></div>
+    <div class="level"><b>Senior</b><span>Phases 0–6. Designs systems, measures them, mentors others.</span></div>
+    <div class="level"><b>Staff+</b><span>Phase 7 on top. Sets direction across teams and systems.</span></div>
+  </div>
+
+  <div class="method">
+    <div><b>Learn → build → measure.</b> Every module ends with a build and a number to hit. A topic counts as done when you can explain it and have used it.</div>
+    <div><b>Pace.</b> About 12–15 hours a week gets you through Phases 0–6 in roughly 20–24 months. Phases overlap; frontend and backend can run in parallel.</div>
+    <div><b>One product, all the way.</b> Grow a single capstone app through every phase (below) instead of many toy apps. It becomes your portfolio and your interview story.</div>
+  </div>
+
+  <div class="capstone">
+    <div class="eyebrow">Capstone you grow across the track</div>
+    <h3 style="margin-top:4px">"Slotly": a booking marketplace with an AI assistant</h3>
+    <ol>
+      <li><b>v1, Phases 1–2:</b> Next.js frontend, typed REST API, Postgres, auth, payments in test mode.</li>
+      <li><b>v2, Phase 3:</b> containers, CI/CD with preview deploys, IaC on one cloud, dashboards and alerts.</li>
+      <li><b>v3, Phase 4:</b> Redis cache, queue and workers, load balancer, load test to 1,000 RPS with p95 under 200 ms.</li>
+      <li><b>v4, Phase 5:</b> threat model, OWASP Top 10 fixed, rate limiting, security headers, dependency scanning.</li>
+      <li><b>v5, Phase 6:</b> RAG search over listings, a booking agent with tools via MCP, an eval suite and a cost budget per request.</li>
+      <li><b>v6, Phase 7:</b> write the design docs and ADRs, an incident postmortem, and a talk or blog series about it.</li>
+    </ol>
+  </div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search topics, e.g. Kafka, CRDT, RAG" aria-label="Search topics">
+    <button class="chip" id="fRemain" aria-pressed="false">Remaining only</button>
+    <button class="chip" id="fHot" aria-pressed="false">In high demand</button>
+    <button class="chip" id="expand">Expand all</button>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Phases"></nav>
+    <main id="phases"></main>
+  </div>
+
+  <footer>
+    Built from 2026 sources: job postings for senior full stack and AI engineer roles, the Stack Overflow 2026 Developer Survey, Dice and LinkedIn hiring reports, roadmap.sh role and skill roadmaps, Udemy, LinkedIn Learning and Udacity programs, and the most-starred GitHub career repositories. Udemy and LinkedIn links open a search for that course, since course pages change; check ratings and the last-updated date before buying. "In high demand" marks skills that grew fastest in 2026 postings: AI agents, evals, RAG, TypeScript, cloud and system design.
+  </footer>
+</div>
+
+<script>
+const PHASES = [
+{id:"p0",name:"Phase 0 · Foundations",when:"Months 0–3, then forever",intro:"The layer under everything. Seniors are separated from juniors here, because frameworks change and these don't.",mods:[
+ {id:"cs",t:"How computers actually work",why:"Memory, processes and the network explain every performance bug you will ever chase.",topics:["CPU, memory hierarchy, cache lines, why locality matters","Processes vs threads, context switching, scheduling","Virtual memory, stack vs heap, garbage collection basics","File systems, I/O, blocking vs non-blocking, epoll/kqueue idea","Concurrency: race conditions, locks, deadlocks, atomics","Character encodings (UTF-8), endianness, floating-point pitfalls","Numbers every engineer should know (latency table)"],build:"Write a tiny multi-threaded file indexer, then fix a race condition you introduce on purpose.",metric:"Explain where 1 request's time goes: CPU, disk, network. Profile one real program.",res:["Operating Systems: Three Easy Pieces (free)","Computer Systems: A Programmer's Perspective"]},
+ {id:"net",t:"Networking and the web platform",why:"Every full stack bug crosses the network at least twice.",topics:["OSI/TCP-IP model in practice","TCP handshake, congestion control, head-of-line blocking","UDP and QUIC","DNS resolution, TTLs, records (A, AAAA, CNAME, TXT, MX)","HTTP/1.1 vs HTTP/2 vs HTTP/3","TLS 1.3 handshake, certificates, HSTS","CORS, cookies, same-site rules, origins","WebSockets, Server-Sent Events, long polling","CDNs, anycast, edge networks","Debugging with curl, dig, Wireshark and browser DevTools"],build:"Build a minimal HTTP server from raw sockets, then put it behind TLS.",metric:"Cut a page's time-to-first-byte by finding the slow hop with DevTools and traceroute.",res:["High Performance Browser Networking (hpbn.co, free)","Computer Networking: A Top-Down Approach"]},
+ {id:"tools",t:"Linux, shell, Git and the dev environment",why:"Speed at the terminal compounds every day of your career.",topics:["Linux filesystem, permissions, users, systemd","Shell scripting (bash), pipes, grep/sed/awk/jq","SSH, keys, tunnels","Git internals: objects, refs, rebase vs merge, bisect, reflog","Branching strategies: trunk-based vs GitFlow","Code review etiquette and writing good PRs","Editor mastery (VS Code or JetBrains), debugger, profiler","AI coding tools: Claude Code, Copilot, Cursor; review everything they write"],build:"Automate your own machine setup with a dotfiles repo and a bootstrap script.",metric:"Find a regression with git bisect in under 10 minutes.",res:["The Missing Semester (MIT, free)","Pro Git (free)"]},
+ {id:"lang",t:"Languages: TypeScript first, then Python, then one compiled language",why:"JavaScript/TypeScript and Python lead 2026 usage; Go, Java or C# open backend and enterprise roles.",hot:true,topics:["JavaScript deeply: event loop, closures, prototypes, promises, async/await","TypeScript: generics, narrowing, discriminated unions, utility types, strict mode","Node.js runtime: streams, worker threads, module systems (ESM/CJS)","Python: typing, async, packaging (uv/poetry), FastAPI basics","One compiled language: Go (cloud/infra) or Java/Kotlin or C# (enterprise)","Functional ideas: immutability, pure functions, composition","Error handling patterns: exceptions vs Result types","Reading other people's code fast"],build:"Re-implement the same small CLI in TypeScript, Python and Go; compare speed and memory.",metric:"Benchmark all three; explain the differences in startup time, throughput and memory.",res:["You Don't Know JS Yet (free)","Effective TypeScript","Fluent Python","Learning Go"]},
+ {id:"dsa",t:"Data structures and algorithms (core)",why:"Still the main gate in interviews, and the root of real performance wins.",topics:["Big-O for time and space, amortized analysis","Arrays, strings, hash maps, sets","Linked lists, stacks, queues, deques","Trees, BST, heaps / priority queues","Graphs: BFS, DFS, topological sort","Sorting and binary search (and binary search on the answer)","Two pointers, sliding window, prefix sums","Recursion and backtracking","Dynamic programming: 1D, 2D, knapsack, intervals","Greedy algorithms and when they fail"],build:"Solve a curated 150-problem list over 12 weeks; write a one-line pattern note per problem.",metric:"Medium problems in under 25 minutes, explained aloud.",res:["NeetCode 150 (neetcode.io)","The Algorithm Design Manual","Grokking Algorithms"]}
+]},
+{id:"p1",name:"Phase 1 · Frontend and UI/UX",when:"Months 2–7",intro:"Build interfaces that are fast, accessible and pleasant. Next.js and React dominate 2026 full stack postings.",mods:[
+ {id:"html",t:"HTML, CSS and layout mastery",why:"Most UI bugs are CSS bugs. Few developers really know it, so it sets you apart.",topics:["Semantic HTML and document structure","Box model, cascade, specificity, inheritance","Flexbox and Grid in depth, subgrid","Responsive design, container queries, fluid type with clamp()","Modern CSS: custom properties, :has(), nesting, cascade layers","Animations and transitions, prefers-reduced-motion","Tailwind CSS and CSS Modules trade-offs","Dark mode and theming with design tokens"],build:"Rebuild three real layouts of your choice from screenshots, pixel-close, no UI library.",metric:"Lighthouse accessibility 100 and zero layout shift (CLS < 0.05).",res:["MDN Web Docs","Josh Comeau's CSS for JS Developers","web.dev Learn CSS"]},
+ {id:"react",t:"React and Next.js",why:"The most requested frontend stack in 2026 full stack roles.",hot:true,topics:["Components, props, state, effects and their pitfalls","Hooks deeply: useMemo, useCallback, useRef, custom hooks","React Server Components and Server Actions","Next.js App Router: layouts, routing, streaming, caching layers","Rendering strategies: CSR, SSR, SSG, ISR, partial prerendering","Data fetching and cache: TanStack Query, SWR","State management: local first, then Zustand/Redux Toolkit when needed","Forms and validation: React Hook Form + Zod","Component libraries: shadcn/ui, Radix primitives","Alternatives worth knowing: Vue/Nuxt, Svelte, Angular (for enterprise jobs)"],build:"Slotly v1 frontend: search, listing pages, booking flow, dashboard.",metric:"LCP under 2.5 s and INP under 200 ms on a mid-range phone over 4G.",res:["react.dev","Next.js docs","Epic React"]},
+ {id:"feperf",t:"Frontend performance and quality",why:"Core Web Vitals affect revenue and SEO; you are expected to measure, not guess.",topics:["Core Web Vitals: LCP, INP, CLS and how to fix each","Bundle analysis, code splitting, tree shaking","Image and font optimization","Rendering performance: reflow, paint, compositing","Memoization and list virtualization","Web workers and offloading work","Unit and component tests: Vitest + Testing Library","End-to-end tests: Playwright","Error tracking in the browser (Sentry)"],build:"Take a slow page, profile it, and fix the top three problems.",metric:"Show a before/after: bundle size down 30%+, LCP down 40%+.",res:["web.dev Performance","Chrome DevTools docs"]},
+ {id:"fetool",t:"Frontend tooling and the browser platform",why:"roadmap.sh's frontend path spends a lot of time here, and so do real jobs: builds, linting and browser APIs.",topics:["Package managers: npm, pnpm, yarn; lockfiles and semver","Build tools: Vite, esbuild, Turbopack, Webpack basics","Linters and formatters: ESLint, Prettier, Biome","Browser APIs: Fetch, Storage, IndexedDB, Intersection Observer, History","Web Components and Shadow DOM","Static and content sites with Astro","Desktop apps with Electron or Tauri","Frontend security: XSS, CSP, Subresource Integrity, Trusted Types"],build:"Set up Slotly's frontend tooling from scratch: Vite or Next, strict lint, format on commit.",metric:"Cold build time and dev-server start time measured and cut.",res:["roadmap.sh/frontend","Vite docs"]},
+ {id:"a11y",t:"Accessibility and internationalization",why:"Legal requirement in many markets, and a sign of senior craft.",topics:["WCAG 2.2 AA criteria","Keyboard navigation and focus management","ARIA roles, labels and when not to use ARIA","Screen reader testing (NVDA, VoiceOver)","Color contrast and motion sensitivity","i18n: plural rules, dates, numbers, currencies","RTL layouts (Arabic) with logical CSS properties"],build:"Make Slotly fully usable with keyboard only and a screen reader, in English and Arabic.",metric:"Zero axe-core violations; full flow done with keyboard only.",res:["WCAG 2.2 quick reference","Inclusive Components"]},
+ {id:"ux",t:"UI/UX design for engineers",why:"Engineers who can design ship better products without waiting on hand-offs.",topics:["Visual hierarchy, spacing, typography scales","Color theory and accessible palettes","Design systems and tokens","Figma: auto layout, components, variants, dev mode","UX research basics: interviews, usability tests","Information architecture and navigation","Interaction design: states, feedback, empty and error states","UX laws: Fitts, Hick, Jakob, Gestalt","UX writing and microcopy","Product analytics: funnels, A/B tests"],build:"Design Slotly's booking flow in Figma, test with 5 people, iterate once, then build it.",metric:"Task success rate and time-on-task improved between test round 1 and 2.",res:["Refactoring UI","Don't Make Me Think","Laws of UX"]},
+ {id:"mobile",t:"Mobile and cross-platform (optional branch)",why:"Many full stack jobs want at least one mobile surface.",topics:["React Native with Expo","PWA: service workers, offline, install","Push notifications","App store release basics"],build:"Ship Slotly as a PWA, then a small Expo app sharing the API.",metric:"Works offline for browsing; installs on Android and iOS.",res:["Expo docs","web.dev PWA"]}
+]},
+{id:"p2",name:"Phase 2 · Backend, APIs and databases",when:"Months 4–10",intro:"Where full stack engineers earn their keep: correct data, clean APIs, and services that don't fall over.",mods:[
+ {id:"api",t:"API design",why:"APIs outlive the code behind them. Bad ones tax every team for years.",topics:["REST done right: resources, status codes, idempotency, pagination","OpenAPI specs and contract-first design","GraphQL: schemas, resolvers, N+1, federation","gRPC and Protocol Buffers","Webhooks: signing, retries, idempotency keys","Versioning and deprecation strategies","Rate limiting and quotas","Error formats (RFC 9457 problem details)"],build:"Slotly v1 API with OpenAPI docs and generated typed clients.",metric:"Every write endpoint idempotent; contract tests in CI.",res:["Zalando RESTful API Guidelines","roadmap.sh API design"]},
+ {id:"backend",t:"Backend frameworks and architecture",why:"How you structure code decides how fast you can change it later.",topics:["Node.js: Express/Fastify/NestJS or Hono","Python: FastAPI / Django","Go: net/http, chi or Gin","Layered, hexagonal and clean architecture","Dependency injection and modular monoliths","Background jobs and schedulers","File uploads, object storage (S3), signed URLs","Email, payments (Stripe) and third-party integration patterns","Configuration and secrets management (12-factor)","Web servers: Nginx, Caddy, Apache","Real-time features: WebSockets and SSE at scale","Legacy integration: SOAP, XML, batch files"],build:"Build Slotly as a modular monolith with clear module boundaries.",metric:"Add a new feature module without touching other modules' internals.",res:["The Twelve-Factor App","Get Your Hands Dirty on Clean Architecture"]},
+ {id:"sql",t:"Relational databases (PostgreSQL deep)",why:"SQL is the second most used language in 2026. Most scaling problems are database problems.",hot:true,topics:["Data modeling and normalization (1NF–3NF), when to denormalize","Advanced SQL: joins, CTEs, window functions, lateral joins","Indexes: B-tree, hash, GIN, GiST, partial and covering indexes","EXPLAIN ANALYZE and query planning","Transactions, ACID, isolation levels, MVCC","Locks, deadlocks, SELECT FOR UPDATE, advisory locks","Migrations with zero downtime (expand and contract)","Connection pooling (PgBouncer)","ORMs and query builders: Prisma, Drizzle, SQLAlchemy and their traps","Replication, read replicas, backups, point-in-time recovery","Partitioning and sharding basics"],build:"Seed Slotly with 10M bookings and make the slow queries fast.",metric:"Top 5 queries under 20 ms at p95 on 10M rows.",res:["Use The Index, Luke (free)","PostgreSQL docs","Database Internals"]},
+ {id:"nosql",t:"NoSQL and specialized stores",why:"Pick the right store for the access pattern instead of forcing everything into one.",topics:["Document stores: MongoDB","Key-value: Redis, DynamoDB single-table design","Wide-column: Cassandra/ScyllaDB","Search engines: Elasticsearch/OpenSearch, Postgres full-text","Time-series: TimescaleDB, InfluxDB","Graph databases: Neo4j","Vector databases: pgvector, Qdrant, Pinecone","CAP and PACELC theorems in practice"],build:"Add full-text and geo search to Slotly; compare Postgres vs OpenSearch.",metric:"Document the trade-off with numbers: latency, cost, operational load.",res:["Designing Data-Intensive Applications (ch. 2–3)","The DynamoDB Book"]},
+ {id:"auth",t:"Authentication and authorization",why:"Most breaches start here. Every senior interview asks about it.",topics:["Sessions vs JWT, refresh token rotation","OAuth 2.1 and OpenID Connect flows (PKCE)","SSO: SAML, Entra ID, Okta","Passkeys and WebAuthn","MFA and TOTP","RBAC, ABAC, ReBAC (Zanzibar-style) authorization","Multi-tenancy and row-level security","Password storage: Argon2/bcrypt"],build:"Slotly: passkey login, org roles, and row-level security per tenant.",metric:"Automated tests prove no tenant can read another tenant's data.",res:["OWASP Authentication Cheat Sheet","oauth.net"]},
+ {id:"test",t:"Testing strategy",why:"Tests are what let you change code fast without fear.",topics:["Test pyramid vs testing trophy","Unit, integration, contract and end-to-end tests","Test doubles: mocks, stubs, fakes","Testcontainers for real databases in tests","Property-based testing","TDD as a design tool","Flaky test hunting","Mutation testing and meaningful coverage"],build:"Give Slotly a test suite that runs in under 5 minutes in CI.",metric:"Mutation score above 70% on core booking logic.",res:["Unit Testing Principles, Practices, and Patterns"]}
+]},
+{id:"p3",name:"Phase 3 · Cloud, DevOps and CI/CD",when:"Months 8–13",intro:"Shipping safely and often. Postings expect you to own backend, frontend and the infrastructure under them.",mods:[
+ {id:"containers",t:"Containers and Kubernetes",why:"The standard way services are packaged and run.",topics:["Docker: images, layers, multi-stage builds, distroless","Docker Compose for local stacks","Kubernetes core: pods, deployments, services, ingress","ConfigMaps, secrets, probes, resource limits","Autoscaling: HPA, KEDA","Helm and Kustomize","Service mesh basics (Istio/Linkerd)"],build:"Run Slotly on a local k3d/kind cluster, then a managed cluster.",metric:"Image under 150 MB; zero-downtime rolling deploy proven under load.",res:["Kubernetes docs","Kubernetes Up & Running"]},
+ {id:"cicd",t:"CI/CD and release engineering",why:"High-performing teams deploy many times a day with low failure rates (DORA).",hot:true,topics:["GitHub Actions / GitLab CI pipelines","Caching, matrix builds, monorepo tooling (Turborepo, Nx)","Preview environments per PR","Deployment strategies: blue-green, canary, rolling","Feature flags and dark launches","Database migrations in pipelines","Supply chain security: SBOM, signing, Dependabot","DORA metrics: deploy frequency, lead time, change failure rate, MTTR","GitOps with Argo CD or Flux"],build:"Slotly v2 pipeline: lint, test, build, scan, preview deploy, canary to prod.",metric:"Commit to production in under 15 minutes; one-click rollback.",res:["Accelerate","Continuous Delivery"]},
+ {id:"cloud",t:"Cloud platforms (pick AWS first)",why:"AWS is among the top skills in software engineering postings; Azure is strong in enterprise.",hot:true,topics:["Core: IAM, VPC, subnets, security groups","Compute: EC2, ECS/Fargate, Lambda, Cloud Run equivalents","Storage: S3, EBS, lifecycle rules","Managed data: RDS/Aurora, DynamoDB, ElastiCache","Messaging: SQS, SNS, EventBridge","Serverless patterns and their limits (cold starts)","PaaS: Vercel, Railway, Fly.io, Cloudflare Workers","Cost management: tagging, budgets, rightsizing, FinOps","Multi-region basics and disaster recovery (RPO/RTO)","Get one certification: AWS Solutions Architect Associate"],build:"Deploy Slotly on AWS with a private network, managed Postgres and a CDN.",metric:"Monthly bill estimated and under a target you set; restore drill done.",res:["AWS Well-Architected Framework","Adrian Cantrill's AWS courses"]},
+ {id:"iac",t:"Infrastructure as Code",why:"Clicked-together infrastructure can't be reviewed, repeated or recovered.",topics:["Terraform / OpenTofu: state, modules, workspaces","Pulumi or AWS CDK (IaC in TypeScript)","Policy as code (OPA, Checkov)","Environment promotion: dev, staging, prod","Drift detection","Configuration management: Ansible","Secrets management: Vault, AWS Secrets Manager","Platform engineering and developer portals (Backstage)"],build:"All of Slotly's infrastructure in Terraform, reviewed via PRs.",metric:"Recreate the whole stack from zero in under 30 minutes.",res:["Terraform: Up & Running"]},
+ {id:"obs",t:"Observability and SRE",why:"You can't fix or scale what you can't see.",topics:["Logs, metrics, traces: the three signals","OpenTelemetry instrumentation","Prometheus + Grafana, or Datadog","Structured logging and correlation IDs","SLIs, SLOs, error budgets","Alerting that doesn't page for noise","On-call, incident response, blameless postmortems","Chaos engineering basics"],build:"Slotly dashboards with SLOs, a burn-rate alert, and a staged incident.",metric:"Find a bad request's root cause from a trace in under 5 minutes.",res:["Google SRE Book (sre.google, free)","Observability Engineering"]}
+]},
+{id:"p4",name:"Phase 4 · Scale: system design, caching, performance",when:"Months 11–17",intro:"The senior gate. You design for load, failure and change, and you prove improvements with numbers.",mods:[
+ {id:"sd",t:"System design fundamentals",why:"The deciding round in senior interviews and the daily work of senior engineers.",hot:true,topics:["Requirements: functional, non-functional, back-of-envelope estimates","Vertical vs horizontal scaling, stateless services","Load balancing: L4 vs L7, round robin, least connections, consistent hashing","Reverse proxies and API gateways (Nginx, Envoy)","Database scaling: replicas, sharding, partition keys","Consistency models: strong, eventual, read-your-writes","Rate limiters: token bucket, sliding window","Unique ID generation (Snowflake, ULID)","Classic designs: URL shortener, news feed, chat, rate limiter, payment system, ride hailing"],build:"Write a design doc for each classic design; review one with a senior peer.",metric:"Design a system in 45 minutes with numbers that hold up.",res:["Designing Data-Intensive Applications","System Design Interview Vol. 1 & 2 (Alex Xu)","roadmap.sh System Design"]},
+ {id:"cache",t:"Caching techniques",why:"The cheapest big performance win, and the source of the hardest bugs.",topics:["Cache layers: browser, CDN, reverse proxy, application, database","Patterns: cache-aside, read-through, write-through, write-behind","Eviction: LRU, LFU, TTL, and when each wins","Invalidation strategies and versioned keys","Cache stampede: locking, request coalescing, stale-while-revalidate, jitter","Redis deeply: data types, pipelining, Lua, persistence, cluster","HTTP caching: Cache-Control, ETag, Vary","Memoization and in-process caches","Measuring hit ratio and its effect on p95/p99","Memcached vs Redis, and when a local cache beats both"],build:"Slotly v3: layered cache for listings and availability.",metric:"Cache hit ratio over 90%; DB load down 70%+; p95 under 200 ms at 1,000 RPS.",res:["Redis docs","Caching at scale talks (Meta, Netflix engineering blogs)"]},
+ {id:"async",t:"Messaging, events and distributed systems",why:"Real systems are asynchronous. Knowing failure modes is what makes you trusted.",topics:["Queues vs streams: RabbitMQ, SQS, Kafka","Delivery semantics: at-most-once, at-least-once, effectively-once","Idempotent consumers, dead-letter queues, retries with backoff","Outbox and inbox patterns","Sagas and distributed transactions","Event sourcing and CQRS","Consensus: Raft, leader election, quorums","Clocks: Lamport, vector clocks, hybrid logical clocks","CRDTs for collaborative and offline apps","Durable workflows (Temporal)","Microservices vs modular monolith: when to split"],build:"Move Slotly's notifications and payments to an event-driven flow with an outbox.",metric:"Kill a worker mid-flight: no lost or duplicate bookings.",res:["Designing Data-Intensive Applications (Part II)","Kafka: The Definitive Guide"]},
+ {id:"resil",t:"Resilience and fault tolerance",why:"Everything fails. Senior engineers design how it fails.",topics:["Timeouts everywhere, with budgets across calls","Retries with exponential backoff and jitter","Circuit breakers","Bulkheads and isolation","Graceful degradation and fallbacks","Load shedding, throttling and backpressure","Health checks, readiness and liveness","Multi-AZ, failover and disaster recovery drills","Idempotency as a design rule"],build:"Break Slotly's payment provider on purpose; keep bookings working in a degraded mode.",metric:"With one dependency down, error rate stays under 1% and p95 under 500 ms.",res:["Release It! (Michael Nygard)","AWS Builders' Library (free)"]},
+ {id:"perf",t:"Performance engineering",why:"Measurable efficiency gains are what promotions and big interviews ask about.",topics:["Load testing: k6, Locust, Gatling","Latency percentiles: p50, p95, p99, and why averages lie","CPU and memory profiling, flame graphs","Connection pools, keep-alive, backpressure","Async I/O and concurrency limits","Database query tuning and N+1 hunting","Payload size: compression, pagination, field selection","Amdahl's and Little's laws","Capacity planning"],build:"A performance report for Slotly: baseline, three changes, results.",metric:"Document 3 changes, each with a before/after number and its cost.",res:["Systems Performance (Brendan Gregg)","k6 docs"]},
+ {id:"algo2",t:"Advanced algorithms",why:"For top-tier interviews and for the hard problems at scale.",topics:["Graph algorithms: Dijkstra, A*, Bellman-Ford, MST, union-find","Tries, segment trees, Fenwick trees","Advanced DP: bitmask, digit, on trees","String algorithms: KMP, rolling hash, suffix arrays","Probabilistic structures: Bloom filters, HyperLogLog, Count-Min sketch","Consistent hashing and rendezvous hashing","Geospatial indexing: geohash, quadtrees, S2/H3","Approximate nearest neighbor search: HNSW, IVF","Rate-limiting and scheduling algorithms","Randomized algorithms and reservoir sampling"],build:"Implement a Bloom filter and HNSW index from scratch; use one in Slotly.",metric:"Bloom filter cuts negative lookups to the DB by 95%+.",res:["Introduction to Algorithms (CLRS)","Competitive Programmer's Handbook (free)"]},
+ {id:"data",t:"Data engineering basics",why:"Full stack engineers increasingly own the data their product generates.",topics:["OLTP vs OLAP","ETL/ELT pipelines, dbt","Warehouses: BigQuery, Snowflake, ClickHouse, DuckDB","Change data capture (Debezium)","Batch vs stream processing","Data quality and contracts"],build:"Stream Slotly bookings to ClickHouse and build an analytics dashboard.",metric:"Analytics queries over 100M rows in under 1 s.",res:["Fundamentals of Data Engineering"]}
+]},
+{id:"p5",name:"Phase 5 · Security",when:"Woven through, deep dive months 14–16",intro:"Security is part of every phase, not a final step. This module makes it explicit and testable.",mods:[
+ {id:"appsec",t:"Application security",why:"Security knowledge is a top hiring filter for senior and lead roles.",topics:["OWASP Top 10 (web) and OWASP API Security Top 10","Injection: SQL, NoSQL, command, template","XSS, CSRF, clickjacking, and Content Security Policy with nonces","SSRF, path traversal, insecure deserialization","Secrets handling and rotation","Security headers and secure cookies","Input validation and output encoding","Threat modeling (STRIDE)","SAST, DAST, dependency scanning (Snyk, Semgrep, Trivy)","Secure code review","Cryptography basics: hashing (SHA-256), password hashing, AES, RSA/ECC, signatures"],build:"Slotly v4: threat model, then attack your own app (and OWASP Juice Shop).",metric:"No high findings from ZAP and Semgrep; CSP with no unsafe-inline.",res:["OWASP Top 10 (owasp.org)","OWASP ASVS","PortSwigger Web Security Academy (free)"]},
+ {id:"infrasec",t:"Infrastructure and cloud security",why:"Misconfigured cloud resources cause a large share of breaches.",topics:["Least privilege IAM","Network segmentation, zero trust","Encryption at rest and in transit, KMS","Container and Kubernetes security","Audit logging","Compliance basics: SOC 2, GDPR, PCI DSS"],build:"Run a cloud security scan on Slotly's account and fix every critical finding.",metric:"No public buckets, no wildcard IAM, all secrets in a vault.",res:["AWS Security Best Practices","CIS Benchmarks"]},
+ {id:"aisec",t:"AI and LLM security",why:"New attack surface that most teams don't yet understand.",hot:true,topics:["OWASP Top 10 for LLM Applications","Prompt injection, direct and indirect","Data exfiltration via tools and links","Guardrails, output validation, allow-lists for tools","PII handling and data retention with model providers","Human approval for risky agent actions"],build:"Red-team Slotly's assistant with 30 injection attempts; fix what gets through.",metric:"Injection success rate measured and driven to near zero on your test set.",res:["OWASP Top 10 for LLM Apps"]}
+]},
+{id:"p6",name:"Phase 6 · AI engineering and agentic systems",when:"Months 15–22, then continuously",intro:"The fastest-growing demand in 2026: AI agents and agentic AI grew several hundred percent in postings, and around half of AI engineer postings ask for evaluation skills.",mods:[
+ {id:"mlfund",t:"ML and LLM fundamentals",why:"Enough theory to make good engineering calls, without becoming a researcher.",topics:["Supervised vs unsupervised learning, overfitting, metrics","Neural networks and the transformer at a high level","Tokens, context windows, sampling (temperature, top-p)","Embeddings and similarity search","Pre-training, fine-tuning, RLHF, distillation (what each is for)","Model families and choosing: frontier vs small, open vs closed","Multimodal: vision, speech-to-text, text-to-speech"],build:"Train a small classifier, then solve the same task with an LLM and embeddings; compare.",metric:"Compare accuracy, latency and cost per 1,000 requests.",res:["AI Engineering (Chip Huyen)","fast.ai Practical Deep Learning (free)","3Blue1Brown neural network series"]},
+ {id:"llmapp",t:"Building LLM features",why:"Using model APIs is the most requested AI skill after agents.",hot:true,topics:["Model APIs: Anthropic, OpenAI, Google; streaming responses","Prompt and context engineering: system prompts, examples, structure","Structured output and JSON schemas","Prompt versioning and a prompt registry","RAG: chunking, embeddings, hybrid search, reranking","Vector stores: pgvector, Qdrant","Caching: prompt caching, semantic caching","Cost and latency budgets, model routing, fallbacks","Streaming UI patterns (Vercel AI SDK)","Speech: STT and TTS pipelines"],build:"Slotly v5: natural-language search over listings with RAG.",metric:"Retrieval recall@5 above 0.85; cost per query under a target you set.",res:["Anthropic and OpenAI docs","roadmap.sh AI Engineer"]},
+ {id:"evals",t:"Evaluation and LLMOps",why:"The skill that separates demos from products; asked in more than half of AI engineer postings.",hot:true,topics:["Golden datasets and test sets","Offline evals: exact match, rubric grading, LLM-as-judge and its biases","Online evals: user feedback, A/B tests","Regression suites run on every prompt or model change","Tracing and observability for LLM calls (Langfuse, LangSmith, OpenTelemetry)","Hallucination detection and grounding checks","Non-functional requirements: latency, cost, safety, reliability targets"],build:"An eval suite for Slotly's search and assistant, run in CI.",metric:"Every prompt change shows a score diff before merge.",res:["Hamel Husain's writing on evals","Chip Huyen, AI Engineering ch. 3–4"]},
+ {id:"agents",t:"Agentic systems",why:"AI agents appeared in about one in seven tech job posts over the last year.",hot:true,topics:["Workflows vs agents: when you need autonomy and when you don't","Tool use / function calling design","Model Context Protocol (MCP): building servers and clients","Agent SDKs: Claude Agent SDK, OpenAI Agents SDK, LangGraph","Planning, reflection, and memory patterns","Multi-agent orchestration and hand-offs","Human-in-the-loop approvals","Durable, long-running agents and retries","Agent evals: task success, tool-call accuracy, cost per task","Computer-use and browser agents","Agent loops: ReAct, plan-and-execute, reflection","Agent memory: short-term, long-term, summaries","Bounded autonomy: step limits, budgets, permission gates"],build:"Slotly's booking agent: searches, checks availability and books via MCP tools, with approval for payment.",metric:"Task success rate over 90% on 50 scripted scenarios; cost per task tracked.",res:["Anthropic: Building effective agents","modelcontextprotocol.io","LangGraph docs"]},
+ {id:"openm",t:"Open models, fine-tuning and MLOps",why:"Not every feature should call a frontier API. Cost, privacy and latency push some work to open models.",topics:["Hugging Face: models, datasets, Transformers","Running models locally: Ollama, llama.cpp","Serving at scale: vLLM, TGI; GPU basics and batching","Quantization and its quality trade-offs","Fine-tuning with LoRA / QLoRA, and when not to","Frameworks: LangChain, LlamaIndex, CrewAI, AutoGen (know them, don't depend on them)","MLOps: experiment tracking (MLflow), model registry, data versioning","Model monitoring: drift and quality over time"],build:"Run a small open model for Slotly's review classifier; compare with an API model.",metric:"Accuracy within 3 points of the API model at under a quarter of the cost.",res:["Hugging Face course (free)","roadmap.sh/mlops"]},
+ {id:"aidev",t:"AI-assisted development",why:"Expected in 2026 job posts. Most developers using AI tools use them daily.",topics:["Working with coding agents (Claude Code, Copilot, Cursor)","Writing specs and context files (CLAUDE.md, AGENTS.md)","Reviewing AI-written code critically","Using agents for tests, refactors and migrations","Knowing when not to use AI"],build:"Do one large refactor of Slotly with a coding agent, with tests guarding it.",metric:"Same or better test coverage after; measure time saved honestly.",res:["Claude Code docs"]}
+]},
+{id:"p7",name:"Phase 7 · Craft, leadership and career",when:"Starts now, never ends",intro:"What turns a strong engineer into a senior, staff or lead engineer. Postings ask for stakeholder management and mentoring as often as for frameworks.",mods:[
+ {id:"craft",t:"Maintainability and software design",why:"Code is read far more than it is written.",topics:["SOLID, DRY, KISS, YAGNI with judgment","Design patterns: strategy, adapter, factory, observer, decorator","Domain-driven design: bounded contexts, aggregates, ubiquitous language","Refactoring safely, code smells","Managing technical debt deliberately","Monorepo vs polyrepo","Documentation: READMEs, ADRs, runbooks"],build:"Refactor the messiest Slotly module; write ADRs for its big decisions.",metric:"Cyclomatic complexity and change lead time for that module both drop.",res:["Refactoring (Fowler)","A Philosophy of Software Design","Domain-Driven Design Distilled"]},
+ {id:"arch",t:"Software architecture",why:"Senior and staff engineers make decisions that last years.",topics:["Architecture styles: layered, event-driven, microservices, serverless, cell-based","Trade-off analysis and fitness functions","Writing design docs and RFCs","C4 model diagrams","Migration strategies: strangler fig","Build vs buy decisions"],build:"Write a full design doc for Slotly's next big change and get it reviewed.",metric:"Doc covers alternatives, risks, cost and a rollout plan.",res:["Fundamentals of Software Architecture","Software Architecture: The Hard Parts"]},
+ {id:"product",t:"Product thinking",why:"Engineers who understand the business get trusted with bigger problems.",topics:["Understanding users and jobs to be done","Metrics: activation, retention, conversion","Prioritization: impact vs effort, RICE","Shipping MVPs and iterating","Working with PMs and designers"],build:"Define Slotly's north-star metric and ship one change that moves it.",metric:"A measured change in that metric.",res:["Inspired (Marty Cagan)","The Mom Test"]},
+ {id:"soft",t:"Communication and leadership",why:"Every senior posting asks for it, and it decides promotions.",topics:["Clear technical writing","Giving and receiving code review feedback","Mentoring juniors","Running meetings and leading incidents","Estimation and managing expectations","Stakeholder management","Influencing without authority","Public speaking and technical blogging"],build:"Publish 6 blog posts about building Slotly; give one talk.",metric:"Mentor one person through a real project.",res:["The Staff Engineer's Path","Staff Engineer (Will Larson)","The Manager's Path"]},
+ {id:"career",t:"Job hunting and interviews",why:"Turn the skills into offers.",topics:["CV with measurable impact (numbers in every bullet)","GitHub and portfolio: Slotly as the centerpiece","LinkedIn and networking","Coding interview practice (timed, out loud)","System design mock interviews","Behavioral stories with STAR","Salary negotiation","Open source contributions"],build:"Do 10 mock interviews (peers or platforms) before applying.",metric:"A CV where every line has a number.",res:["Cracking the Coding Interview","Tech Interview Handbook (free)"]},
+ {id:"certs",t:"Certifications worth having",why:"Not required, but they get past CV filters and structure your learning. Take them after the matching phase.",topics:["GitHub Foundations, then GitHub Actions or GitHub Copilot","AWS Certified Developer or Solutions Architect – Associate","Azure Developer Associate (AZ-204) for enterprise markets","Kubernetes: CKAD, then CKA","HashiCorp Terraform Associate","Security: CompTIA Security+ or a cloud security specialty (optional)"],build:"Plan one certification per phase from Phase 3 on.",metric:"Two cloud or platform certifications by the end of Phase 4.",res:["GitHub Certifications (resources.github.com)","AWS Skill Builder","KodeKloud labs"]},
+ {id:"growth",t:"Staying current and specializing",why:"The field changes every year; pick a T-shape and keep it sharp.",topics:["A weekly reading habit: engineering blogs, newsletters, release notes","Follow the yearly Stack Overflow and State of JS surveys","Pick a deep specialty: AI engineering, platform/infra, performance, security or frontend","Optional branches: Web3, game dev, embedded, WebAssembly, Rust","Teach what you learn"],build:"Choose your specialty after Phase 6 and set a 6-month deep plan.",metric:"Recognized as the go-to person for your specialty on your team.",res:["roadmap.sh","Engineering blogs: Netflix, Uber, Stripe, Cloudflare, Anthropic"]}
+]}
+];
+
+// Where to learn each phase. roadmap: [label, slug]; udemy: [title, author]; linkedin: course or path titles;
+// udacity: [program, url or ""]; github: [owner/repo, what it is].
+const PATHS = {
+p0:{roadmap:[["Computer Science","computer-science"],["Linux","linux"],["Git and GitHub","git-github"],["TypeScript","typescript"],["Python","python"],["Go","golang"],["Data Structures & Algorithms","datastructures-and-algorithms"]],
+ udemy:[["The Git & Github Bootcamp","Colt Steele"],["Understanding TypeScript","Maximilian Schwarzmüller"],["100 Days of Code: The Complete Python Pro Bootcamp","Angela Yu"],["Go: The Complete Developer's Guide (Golang)","Stephen Grider"],["Master the Coding Interview: Data Structures + Algorithms","Andrei Neagoie"],["JavaScript Algorithms and Data Structures Masterclass","Colt Steele"]],
+ linkedin:["Git Essential Training","Learning ECMAScript 6+ (ES6+)","Programming Foundations: Data Structures","Programming Foundations: Algorithms"],
+ udacity:[["Data Structures and Algorithms Nanodegree",""]],
+ github:[["ossu/computer-science","Free self-taught CS degree"],["jwasham/coding-interview-university","Full study plan for SWE interviews"],["kamranahmedse/developer-roadmap","Source of roadmap.sh"],["yangshun/tech-interview-handbook","Interview prep, curated"]]},
+p1:{roadmap:[["Frontend","frontend"],["React","react"],["Next.js","nextjs"],["UX Design","ux-design"],["Full Stack","full-stack"]],
+ udemy:[["The Complete JavaScript Course","Jonas Schmedtmann"],["React - The Complete Guide","Maximilian Schwarzmüller"],["Next.js & React - The Complete Guide","Maximilian Schwarzmüller"],["Learn Figma: User Interface Design Essentials","Daniel Walter Scott"]],
+ linkedin:["Become a Full Stack Web Developer (path: HTML, CSS, JavaScript, React …)","React Essential Training","Accessibility for Web Design","UX Foundations: Interaction Design"],
+ udacity:[["Front End Web Developer Nanodegree",""],["React Nanodegree",""],["UX Designer Nanodegree",""]],
+ github:[["sindresorhus/awesome","Curated lists for every topic"],["practical-tutorials/project-based-learning","Learn by building projects"],["ryanmcdermott/clean-code-javascript","Clean code in JS"]]},
+p2:{roadmap:[["Backend","backend"],["API Design","api-design"],["PostgreSQL","postgresql-dba"],["MongoDB","mongodb"],["Redis","redis"],["GraphQL","graphql"]],
+ udemy:[["Node.js, Express, MongoDB & More: The Complete Bootcamp","Jonas Schmedtmann"],["NodeJS - The Complete Guide","Maximilian Schwarzmüller"],["SQL and PostgreSQL: The Complete Developer's Guide","Stephen Grider"],["Microservices with Node JS and React","Stephen Grider"]],
+ linkedin:["Node.js Essential Training","SQL Essential Training","NoSQL Essential Training","Learning REST APIs"],
+ udacity:[["Full Stack JavaScript Developer Nanodegree",""],["Backend Developer with Python",""]],
+ github:[["goldbergyoni/nodebestpractices","Node.js best practices"],["public-apis/public-apis","APIs to practice against"]]},
+p3:{roadmap:[["DevOps","devops"],["Docker","docker"],["Kubernetes","kubernetes"],["AWS","aws"],["Terraform","terraform"]],
+ udemy:[["Docker & Kubernetes: The Practical Guide","Maximilian Schwarzmüller"],["GitHub Actions - The Complete Guide","Maximilian Schwarzmüller"],["Ultimate AWS Certified Solutions Architect Associate","Stephane Maarek"],["HashiCorp Certified: Terraform Associate","Zeal Vora"],["Certified Kubernetes Administrator (CKA) with Practice Tests","Mumshad Mannambeth"]],
+ linkedin:["DevOps Foundations","Docker Essential Training","AWS Essential Training for Developers"],
+ udacity:[["Cloud DevOps Engineer Nanodegree",""],["AWS Cloud Architect Nanodegree",""]],
+ github:[["trimstray/the-book-of-secret-knowledge","Ops and CLI cheat sheets"],["skills.github.com","GitHub Skills: free hands-on Actions courses"]]},
+p4:{roadmap:[["System Design","system-design"],["Software Architect","software-architect"],["Data Engineer","data-engineer"]],
+ udemy:[["Software Architecture & Design of Modern Large Scale Systems","Michael Pogrebinsky"],["Mastering the System Design Interview","Frank Kane"],["Redis: The Complete Developer's Guide","Stephen Grider"],["Apache Kafka Series - Learn Apache Kafka for Beginners","Stephane Maarek"]],
+ linkedin:["Software Architecture Foundations"],
+ udacity:[["Data Engineering with AWS Nanodegree",""]],
+ github:[["donnemartin/system-design-primer","The classic system design guide"],["ByteByteGoHq/system-design-101","Visual system design explainers"],["karanpratapsingh/system-design","Full system design course"],["codecrafters-io/build-your-own-x","Rebuild Redis, Git, Docker to learn them"]]},
+p5:{roadmap:[["Cyber Security","cyber-security"]],
+ udemy:[["Web Security & Bug Bounty: Learn Penetration Testing","Andrei Neagoie"]],
+ linkedin:["Search: secure coding, OWASP Top 10"],
+ udacity:[["Security Engineer Nanodegree",""]],
+ github:[["OWASP/CheatSheetSeries","OWASP cheat sheets"],["juice-shop/juice-shop","Vulnerable app to practice attacks"]]},
+p6:{roadmap:[["AI Engineer","ai-engineer"],["AI Agents","ai-agents"],["Prompt Engineering","prompt-engineering"],["MLOps","mlops"]],
+ udemy:[["AI Engineer Agentic Track: The Complete Agent & MCP Course","Ed Donner"],["LLM Engineering: Master AI, Large Language Models & Agents","Ed Donner"],["AI System Design in Practice: Agents, RAG, Evals and Cost",""]],
+ linkedin:["AI Engineering Essentials","Transform Your Programming with AI Coding Tools (path)"],
+ udacity:[["Agentic AI Nanodegree (4 courses, 4 projects)","https://www.udacity.com/course/agentic-ai-nanodegree--nd900"],["AI Engineering with Claude (Agent SDK, MCP, evals, guardrails)","https://www.udacity.com/course/claude-ai-engineer--nd7426"],["Microsoft Agentic AI","https://www.udacity.com/course/microsoft-agentic-ai--nd904"]],
+ github:[["microsoft/generative-ai-for-beginners","21-lesson GenAI course"],["microsoft/ai-agents-for-beginners","Agents course"],["anthropics/courses","Anthropic's prompt and tool-use courses"],["mlabonne/llm-course","LLM course with notebooks"]]},
+p7:{roadmap:[["Software Architect","software-architect"],["Engineering Manager","engineering-manager"],["Product Manager","product-manager"],["Technical Writer","technical-writer"]],
+ udemy:[["Clean Code","Maximilian Schwarzmüller"]],
+ linkedin:["Developing Your Leadership Skills (search)","Technical writing (search)"],
+ udacity:[],
+ github:[["yangshun/tech-interview-handbook","Behavioral and negotiation guides"],["resources.github.com/learn/certifications","GitHub certifications"]]}
+};
+function pathsHtml(pid){
+  const P = PATHS[pid]; if(!P) return "";
+  const li = (h) => `<li>${h}</li>`;
+  const col = (name, items) => items.length ? `<div class="src"><span class="eyebrow">${name}</span><ul>${items.join("")}</ul></div>` : "";
+  const a = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  return `<details class="paths"><summary>Learn it from: roadmap.sh, Udemy, LinkedIn Learning, Udacity, GitHub</summary><div class="srcs">
+    ${col("roadmap.sh", P.roadmap.map(([l, s]) => li(a("https://roadmap.sh/" + s, l))))}
+    ${col("Udemy", P.udemy.map(([t, by]) => li(a("https://www.udemy.com/courses/search/?q=" + encodeURIComponent(t), t) + (by ? `<small> · ${esc(by)}</small>` : ""))))}
+    ${col("LinkedIn Learning", P.linkedin.map(t => li(a("https://www.linkedin.com/learning/search?keywords=" + encodeURIComponent(t.replace(/\s*\(.*\)$/, "")), t))))}
+    ${col("Udacity", P.udacity.map(([t, u]) => li(u ? a(u, t) : esc(t))))}
+    ${col("GitHub", P.github.map(([r, d]) => li(a(r.includes(".") ? "https://" + r : "https://github.com/" + r, r) + `<small> · ${esc(d)}</small>`)))}
+  </div></details>`;
+}
+
+// ---------- state ----------
+let done = {};
+let dbRef = null, writing = false, pending = false, saveTimer = null;
+const LS_KEY = "full-track-engineer-v1";
+const $ = s => document.querySelector(s);
+const allIds = [];
+PHASES.forEach(p => p.mods.forEach(m => m.topics.forEach((_, i) => allIds.push(m.id + "-" + i))));
+
+function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LS_KEY) || "{}"); return v && typeof v === "object" ? v : {}; }catch(e){ return {}; } }
+function lsSave(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(done)); }catch(e){} }
+function setSync(t){ $("#sync").textContent = t; }
+
+// ---------- render ----------
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function render(){
+  const main = $("#phases"), rail = $("#rail");
+  main.innerHTML = PHASES.map(p => `
+    <section class="phase" id="${p.id}">
+      <div class="phase-head"><h2>${esc(p.name)}</h2><span class="when">${esc(p.when)}</span></div>
+      <p class="phase-intro">${esc(p.intro)}</p>
+      ${pathsHtml(p.id)}
+      ${p.mods.map(m => `
+        <details class="mod" data-mod="${m.id}" ${m.hot ? 'data-hot="1"' : ""}>
+          <summary>
+            <span class="mod-title"><h3>${esc(m.t)}${m.hot ? '<span class="tag hot">High demand</span>' : ""}</h3><span class="why">${esc(m.why)}</span></span>
+            <span class="ring" data-ring="${m.id}"></span>
+          </summary>
+          <div class="mod-body">
+            <ul class="topics">${m.topics.map((t, i) => { const id = m.id + "-" + i; return `
+              <li data-topic="${id}" data-text="${esc(t.toLowerCase())}"><label><input type="checkbox" id="t-${id}" data-id="${id}"><span>${esc(t)}</span></label></li>`; }).join("")}
+            </ul>
+            <div class="side">
+              <div class="box"><span class="eyebrow">Build</span>${esc(m.build)}</div>
+              <div class="box metric"><span class="eyebrow">Measure it</span>${esc(m.metric)}</div>
+              <div class="box"><span class="eyebrow">Resources</span><ul>${m.res.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
+            </div>
+          </div>
+        </details>`).join("")}
+    </section>`).join("");
+  rail.innerHTML = PHASES.map(p => `<a href="#${p.id}" data-rail="${p.id}"><span>${esc(p.name.replace(/^Phase \d · /, ""))}</span><small data-rail-n="${p.id}"></small><span class="bar"><i data-rail-bar="${p.id}" style="width:0"></i></span></a>`).join("");
+  main.addEventListener("change", e => {
+    const id = e.target.dataset && e.target.dataset.id; if(!id) return;
+    if(e.target.checked) done[id] = true; else delete done[id];
+    update(); applyFilters(); queueSave();
+  });
+}
+function update(){
+  let total = 0, n = 0;
+  PHASES.forEach(p => {
+    let pt = 0, pn = 0;
+    p.mods.forEach(m => {
+      let mn = 0;
+      m.topics.forEach((_, i) => { const id = m.id + "-" + i; const box = document.getElementById("t-" + id); const on = !!done[id]; if(box) box.checked = on; if(on) mn++; });
+      const r = document.querySelector(`[data-ring="${m.id}"]`);
+      r.textContent = `${mn}/${m.topics.length}`; r.classList.toggle("full", mn === m.topics.length);
+      pt += m.topics.length; pn += mn;
+    });
+    document.querySelector(`[data-rail-n="${p.id}"]`).textContent = `${Math.round(pn / pt * 100)}%`;
+    document.querySelector(`[data-rail-bar="${p.id}"]`).style.width = `${pn / pt * 100}%`;
+    total += pt; n += pn;
+  });
+  $("#pct").textContent = `${Math.round(n / total * 100)}%`;
+  $("#count").textContent = `${n} of ${total} topics`;
+}
+
+// ---------- filters ----------
+let fRemain = false, fHot = false;
+function applyFilters(){
+  const q = $("#q").value.trim().toLowerCase();
+  document.querySelectorAll("details.mod").forEach(d => {
+    let visible = 0;
+    d.querySelectorAll("li[data-topic]").forEach(li => {
+      const show = (!q || li.dataset.text.includes(q) || d.querySelector("h3").textContent.toLowerCase().includes(q)) && (!fRemain || !done[li.dataset.topic]);
+      li.classList.toggle("hidden-by-filter", !show); if(show) visible++;
+    });
+    const hide = visible === 0 || (fHot && !d.dataset.hot);
+    d.classList.toggle("hidden-by-filter", hide);
+    if(q && !hide) d.open = true;
+  });
+  document.querySelectorAll("section.phase").forEach(s => s.classList.toggle("hidden-by-filter", !s.querySelector("details.mod:not(.hidden-by-filter)")));
+}
+$("#q").addEventListener("input", applyFilters);
+$("#fRemain").addEventListener("click", e => { fRemain = !fRemain; e.currentTarget.setAttribute("aria-pressed", fRemain); applyFilters(); });
+$("#fHot").addEventListener("click", e => { fHot = !fHot; e.currentTarget.setAttribute("aria-pressed", fHot); applyFilters(); });
+$("#expand").addEventListener("click", e => {
+  const ds = [...document.querySelectorAll("details.mod")]; const open = !ds.every(d => d.open);
+  ds.forEach(d => d.open = open); e.currentTarget.textContent = open ? "Collapse all" : "Expand all";
+});
+
+// ---------- persistence ----------
+function queueSave(){
+  lsSave();
+  if(!dbRef){ setSync("Saved in this browser"); return; }
+  setSync("Saving…");
+  clearTimeout(saveTimer); saveTimer = setTimeout(() => { saveTimer = null; flush(); }, 700);
+}
+async function flush(){
+  if(writing){ pending = true; return; }
+  writing = true;
+  try{ await dbRef.set({done: {...done}, updatedAt: new Date().toISOString()}); setSync("Saved to your account"); }
+  catch(e){ setSync("Couldn't save to your account; saved in this browser"); }
+  writing = false;
+  if(pending){ pending = false; flush(); }
+}
+async function connect(){
+  try{
+    const db = await window.claude?.use?.("db");
+    const user = await window.claude?.use?.("user");
+    const uid = user ? await user.id() : null;
+    if(!db || !uid){ setSync(Object.keys(done).length ? "Saved in this browser" : "Progress saves in this browser"); return; }
+    const ref = db.doc("data/users/" + uid + "/progress");
+    let settled = false;
+    const timer = setTimeout(() => { if(!settled) setSync("Can't reach your saved progress yet"); }, 10000);
+    ref.onSnapshot(snap => {
+      if(snap.metadata.fromCache && !snap.exists) return;
+      if(!snap.metadata.fromCache){ settled = true; clearTimeout(timer); }
+      if(snap.exists){
+        const d = snap.data();
+        if(!snap.metadata.hasPendingWrites && !writing && !pending && !saveTimer && d && d.done && typeof d.done === "object"){ done = {...d.done}; lsSave(); update(); applyFilters(); }
+      } else if(!snap.metadata.fromCache && Object.keys(done).length){
+        dbRef = ref; flush(); // first time: move browser progress to the account
+      }
+      dbRef = ref;
+      if(!snap.metadata.fromCache) setSync("Synced to your account");
+    }, () => { settled = true; clearTimeout(timer); setSync("Saved in this browser"); dbRef = null; });
+  }catch(e){ setSync("Saved in this browser"); }
+}
+
+done = lsLoad();
+render(); update(); applyFilters();
+connect();
+</script>
+
+</body>
+</html>
