@@ -96,6 +96,27 @@ ul.topics input:checked+span{color:var(--muted);text-decoration:line-through;tex
 .box ul{margin:0;padding-left:18px}
 .hidden-by-filter{display:none}
 
+.pill{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;margin:2px 4px 2px 0;border:1px solid transparent;white-space:nowrap}
+.pill.deep{background:var(--accent);color:var(--bg);font-weight:500}
+.pill.next{border-color:var(--warm);color:var(--warm)}
+.pill.know{border-color:var(--line);color:var(--muted)}
+.none{color:var(--muted)}
+.choices{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 18px}
+.choices>.eyebrow{grid-column:1/-1}
+.choice{min-width:0}
+.choice b{font-family:var(--f-display);font-size:.92rem}
+.choice .pills{margin:4px 0}
+.choice p{margin:2px 0 0;font-size:.85rem;color:var(--muted)}
+details.choices-all{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:0 0 26px}
+details.choices-all>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:center;padding:16px 18px}
+details.choices-all>summary::-webkit-details-marker{display:none}
+details.choices-all h3{margin-top:2px}
+.choices-intro{margin:0 18px 12px;color:var(--muted);max-width:75ch}
+.tablewrap{overflow-x:auto;padding:0 18px 18px}
+.tablewrap table{border-collapse:collapse;width:100%;min-width:720px;font-size:.88rem}
+.tablewrap th{text-align:left;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+.tablewrap td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tablewrap td:first-child{font-weight:600;white-space:nowrap}
 details.paths{margin:0 0 14px;border:1px dashed var(--line);border-radius:8px;background:var(--sunk)}
 details.paths>summary{cursor:pointer;padding:10px 14px;font-family:var(--f-mono);font-size:.8rem;color:var(--accent)}
 .srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;padding:4px 14px 14px;font-size:.86rem}
@@ -150,6 +171,15 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-si
       <li><b>v6, Phase 7:</b> write the design docs and ADRs, an incident postmortem, and a talk or blog series about it.</li>
     </ol>
   </div>
+
+  <details class="choices-all" open>
+    <summary>
+      <span><span class="eyebrow">Tech choices at a glance</span><h3>Which tools to learn, and do you need all of them?</h3></span>
+      <span class="legend"><span class="pill deep">Go deep</span><span class="pill next">Learn next</span><span class="pill know">Just know it</span></span>
+    </summary>
+    <p class="choices-intro">No. For each area, go deep on one recommended option. Learn the second only when a job or project asks for it. For the rest, know what they are and when people use them; that takes an afternoon, not months. Each module below explains the reason for its choice.</p>
+    <div class="tablewrap" id="choicesTable"></div>
+  </details>
 
   <div class="toolbar">
     <input type="search" id="q" placeholder="Search topics, e.g. Kafka, CRDT, RAG" aria-label="Search topics">
@@ -234,6 +264,77 @@ const PHASES = [
 ]}
 ];
 
+// Tool and technology choices per module: [area, go deep, learn next (if a job needs it), just know it exists, the rule].
+const CHOICES = {
+ lang:[["Main language",["TypeScript"],["Python"],["Rust","Kotlin","PHP","Ruby"],"Master one, be productive in a second. You do not need the rest."],
+       ["Compiled backend language",["Go"],["C# (.NET) or Java (Spring)"],["Rust"],"Pick only one. Check local job boards: if most postings around you ask for .NET or Java (common in banks, government and the Gulf), take that one instead of Go."]],
+ tools:[["Editor",["VS Code"],["JetBrains IDEs"],["Vim/Neovim","Zed"],"One editor, learned well, beats switching."],
+        ["AI coding tool",["Claude Code"],["GitHub Copilot"],["Cursor","Codex","Windsurf"],"Learn one deeply; many companies license Copilot, so be comfortable with it too."]],
+ dsa:[["Practice platform",["LeetCode with the NeetCode 150 list"],["Codeforces (only if you enjoy contests)"],["HackerRank","Codewars"],"One curated list done well is enough. Don't spread across platforms."]],
+ html:[["Styling",["Plain modern CSS","Tailwind CSS"],["CSS Modules"],["Sass","styled-components","Bootstrap"],"Learn plain CSS deeply first; Tailwind is the most common in new projects. Bootstrap and Sass still appear in older codebases and take a day to pick up."]],
+ react:[["Frontend framework",["React + Next.js"],["Angular"],["Vue + Nuxt","Svelte","SolidJS","Remix / React Router 7"],"Do not learn all of them. React has by far the most jobs. Learn Angular second only if local enterprise jobs ask for it. Vue and Svelte you can read about in an afternoon."],
+        ["State and data",["TanStack Query","Zustand"],["Redux Toolkit"],["Jotai","MobX","Recoil"],"Server state belongs in TanStack Query. Learn Redux when you join a codebase that uses it; many older React apps do."],
+        ["Component library",["shadcn/ui + Radix"],["MUI"],["Ant Design","Chakra UI","Mantine"],"Pick one and learn how it's built; the rest feel the same."],
+        ["Forms and validation",["React Hook Form + Zod"],[],["Formik","Yup"],"Zod is also used on the backend, so it pays twice."]],
+ fetool:[["Package manager",["pnpm"],["npm"],["yarn","bun"],"Know npm because it is everywhere; use pnpm for speed."],
+         ["Build tool",["Vite"],[],["Webpack","esbuild","Turbopack","Parcel"],"Next.js handles its own build. Know Webpack exists for legacy projects."],
+         ["Lint and format",["ESLint + Prettier"],["Biome"],[],"Biome is the fast newcomer; ESLint is still the standard."],
+         ["Desktop apps",[],["Tauri"],["Electron"],"Only if you need desktop. Skip otherwise."]],
+ feperf:[["Unit and component tests",["Vitest + Testing Library"],["Jest"],[],"Jest is in most existing codebases and works almost the same as Vitest."],
+         ["End-to-end tests",["Playwright"],["Cypress"],["Selenium"],"Playwright is the modern default."]],
+ mobile:[["Mobile",["React Native + Expo"],["Flutter"],["Swift (iOS)","Kotlin (Android)"],"Skip this branch unless you want mobile work. React Native reuses your React skills; Flutter only if you target mobile-first jobs."]],
+ ux:[["Design tool",["Figma"],[],["Penpot","Sketch","Adobe XD"],"Figma only. It's the industry standard."]],
+ api:[["API style",["REST + OpenAPI"],["GraphQL"],["gRPC","tRPC","SOAP"],"REST is required everywhere. GraphQL is common. Learn gRPC when you build internal microservices. tRPC only for all-TypeScript apps."]],
+ backend:[["Node.js framework",["NestJS"],["Express","Fastify","Hono"],["Koa","AdonisJS"],"Learn Express basics (every tutorial uses it), then go deep on NestJS for structure. Hono/Fastify for lean, fast services."],
+          ["Python framework",["FastAPI"],["Django"],["Flask"],"FastAPI for APIs and AI services. Django if a job asks for it."],
+          ["Go",["Standard library net/http"],["chi or Gin"],["Echo","Fiber"],"Go's standard library is enough for most services."]],
+ sql:[["Relational database",["PostgreSQL"],["SQL Server (if .NET)","MySQL"],["Oracle","SQLite (for local and edge)"],"Master PostgreSQL. Other SQL databases are 90% the same."],
+      ["ORM / query builder",["Raw SQL","Drizzle or Prisma"],["SQLAlchemy (Python)","Entity Framework (.NET)"],["TypeORM","Sequelize","Knex"],"Always be able to write the SQL yourself; ORMs are a convenience, not a replacement."]],
+ nosql:[["NoSQL",["Redis"],["MongoDB"],["DynamoDB","Cassandra","Neo4j","Firestore"],"Redis is a must. MongoDB appears in many job posts. The others: know when you'd use them, learn when a job needs them."],
+        ["Search",["Postgres full-text search"],["Elasticsearch / OpenSearch"],["Meilisearch","Typesense","Algolia"],"Start with Postgres; move to a search engine only when you hit its limits."]],
+ auth:[["Authentication",["Build it once yourself (to learn)","Auth.js / Better Auth"],["Keycloak","Microsoft Entra ID"],["Auth0","Clerk","Supabase Auth","Firebase Auth"],"Build sessions and OAuth once to understand them; in real products use a proven library or provider."]],
+ test:[["Backend tests",["Vitest/Jest + Supertest","Testcontainers"],["pytest (Python)"],["Mocha","Pact (contract tests)"],"One test runner per language is enough."]],
+ containers:[["Containers",["Docker"],["Kubernetes"],["Podman","Docker Swarm","Nomad"],"Docker is required. Kubernetes after you're comfortable shipping with Docker. Skip Swarm."]],
+ cicd:[["CI/CD",["GitHub Actions"],["GitLab CI","Azure DevOps"],["Jenkins","CircleCI"],"Learn one deeply; the ideas carry over. Jenkins and Azure DevOps are still common in enterprises, so learn them when a job uses them."],
+       ["GitOps",[],["Argo CD"],["Flux"],"Only once you use Kubernetes."]],
+ cloud:[["Cloud provider",["AWS"],["Azure"],["Google Cloud","Oracle Cloud"],"One cloud deeply. AWS has the most jobs; Azure is strong in Microsoft enterprises. The concepts transfer."],
+        ["Hosting for side projects",["Vercel","Railway"],["Fly.io","Cloudflare Workers"],["Netlify","Render","Heroku"],"Use these to ship fast; use AWS to learn infrastructure."]],
+ iac:[["Infrastructure as Code",["Terraform / OpenTofu"],["Pulumi or AWS CDK"],["CloudFormation","Bicep","Ansible"],"Terraform is the market standard. Pulumi/CDK if you prefer TypeScript."]],
+ obs:[["Observability",["OpenTelemetry","Grafana + Prometheus"],["Sentry","Datadog"],["New Relic","ELK stack","Dynatrace"],"Learn OpenTelemetry; paid tools like Datadog are easy to pick up on the job."]],
+ sd:[["Load balancer / proxy",["Nginx","Cloud load balancer (AWS ALB)"],["Envoy","HAProxy"],["Traefik","Caddy"],"Nginx plus your cloud's load balancer covers most jobs."]],
+ cache:[["Cache",["Redis"],["CDN caching (Cloudflare / CloudFront)"],["Memcached","Valkey","Dragonfly"],"Redis covers almost every job post. Valkey is the open-source Redis fork; same commands."]],
+ async:[["Queue / streaming",["A simple queue first: BullMQ or SQS","Kafka"],["RabbitMQ"],["NATS","Pulsar","Google Pub/Sub"],"Start simple, then Kafka for streaming. RabbitMQ is common in enterprises. Don't learn all."],
+        ["Workflows",[],["Temporal"],["AWS Step Functions","Inngest"],"Learn when you need long-running, reliable workflows."]],
+ resil:[["Resilience library",["Write retries and breakers yourself once"],["Polly (.NET) / resilience4j (Java)"],["Opossum (Node)"],"Understand the patterns; libraries differ per language."]],
+ perf:[["Load testing",["k6"],["Locust"],["JMeter","Gatling","Artillery"],"k6 is enough. JMeter still appears in enterprise QA teams."]],
+ algo2:[["Depth",["Probabilistic structures, consistent hashing, ANN search"],["Advanced graphs and DP"],["String algorithms, segment trees"],"Go deep only on what real systems use, unless you target Google/Meta-style interviews."]],
+ data:[["Analytics stack",["DuckDB","ClickHouse"],["dbt","BigQuery or Snowflake"],["Spark","Airflow","Databricks"],"Enough to own your product's data. Spark and Airflow only if you move toward data engineering."]],
+ appsec:[["Security tools",["Semgrep","Trivy","OWASP ZAP"],["Burp Suite"],["Snyk","SonarQube","Checkmarx"],"Learn the free tools; companies' paid tools work the same way."]],
+ llmapp:[["Model providers",["Anthropic API","OpenAI API"],["Google Gemini"],["Mistral","Cohere","AWS Bedrock / Azure OpenAI"],"Learn two: the APIs are similar. Bedrock and Azure OpenAI are the same models behind enterprise clouds."],
+         ["TypeScript AI SDK",["Vercel AI SDK"],["Provider SDKs directly"],["LangChain.js"],"Vercel AI SDK for product UIs; direct SDKs when you need full control."],
+         ["Vector store",["pgvector"],["Qdrant"],["Pinecone","Weaviate","Chroma","Milvus"],"pgvector first since you already know Postgres. Never learn all vector databases."]],
+ evals:[["Eval and tracing tools",["Your own eval scripts","Langfuse"],["promptfoo"],["LangSmith","Braintrust","Arize Phoenix"],"Write your own evals first so you understand them; tools come second."]],
+ agents:[["Agent framework",["Raw API + your own tool loop","MCP"],["Claude Agent SDK or OpenAI Agents SDK","LangGraph"],["CrewAI","AutoGen","LlamaIndex agents","Semantic Kernel"],"Build an agent without a framework first. LangGraph is the most named in job posts; Semantic Kernel in .NET shops. MCP is a must."]],
+ openm:[["Local and open models",["Ollama","Hugging Face Transformers"],["vLLM"],["llama.cpp","TGI","LM Studio"],"Ollama to experiment, vLLM to serve at scale."]],
+ aidev:[["Coding agents",["Claude Code"],["GitHub Copilot"],["Cursor","Windsurf","Codex"],"Same as the AI coding tool choice in Phase 0."]],
+ arch:[["Architecture style",["Modular monolith"],["Microservices","Event-driven"],["Serverless-first","Cell-based"],"Start with a modular monolith; split into services only when a team or scaling need forces it."]],
+ certs:[["First certifications",["AWS Solutions Architect – Associate"],["CKAD","Terraform Associate","GitHub Actions"],["Azure AZ-204","Security+"],"At most one per phase. Pick by your target job market."]]
+};
+function choicesHtml(mid){
+  const C = CHOICES[mid]; if(!C) return "";
+  const pills = (arr, cls) => arr.map(x => `<span class="pill ${cls}">${esc(x)}</span>`).join("");
+  return `<div class="choices"><span class="eyebrow">Choose your tools · do you need them all?</span>${C.map(([area, deep, next, know, rule]) => `
+    <div class="choice"><b>${esc(area)}</b>
+      <div class="pills">${pills(deep, "deep")}${pills(next, "next")}${pills(know, "know")}</div>
+      <p>${esc(rule)}</p></div>`).join("")}</div>`;
+}
+function choicesTable(){
+  const rows = [];
+  PHASES.forEach(p => p.mods.forEach(m => (CHOICES[m.id] || []).forEach(([area, deep, next, know]) => rows.push([area, deep, next, know]))));
+  const cell = (a, cls) => a.length ? a.map(x => `<span class="pill ${cls}">${esc(x)}</span>`).join("") : `<span class="none">—</span>`;
+  return `<table><thead><tr><th>Area</th><th>Go deep (recommended)</th><th>Learn next, if a job needs it</th><th>Just know it exists</th></tr></thead><tbody>${rows.map(([a, d, n, k]) => `<tr><td>${esc(a)}</td><td>${cell(d, "deep")}</td><td>${cell(n, "next")}</td><td>${cell(k, "know")}</td></tr>`).join("")}</tbody></table>`;
+}
+
 // Where to learn each phase. roadmap: [label, slug]; udemy: [title, author]; linkedin: course or path titles;
 // udacity: [program, url or ""]; github: [owner/repo, what it is].
 const PATHS = {
@@ -308,6 +409,7 @@ function setSync(t){ $("#sync").textContent = t; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 function render(){
   const main = $("#phases"), rail = $("#rail");
+  $("#choicesTable").innerHTML = choicesTable();
   main.innerHTML = PHASES.map(p => `
     <section class="phase" id="${p.id}">
       <div class="phase-head"><h2>${esc(p.name)}</h2><span class="when">${esc(p.when)}</span></div>
@@ -328,6 +430,7 @@ function render(){
               <div class="box metric"><span class="eyebrow">Measure it</span>${esc(m.metric)}</div>
               <div class="box"><span class="eyebrow">Resources</span><ul>${m.res.map(r => `<li>${esc(r)}</li>`).join("")}</ul></div>
             </div>
+            ${choicesHtml(m.id)}
           </div>
         </details>`).join("")}
     </section>`).join("");

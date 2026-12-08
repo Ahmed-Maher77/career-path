@@ -24,6 +24,14 @@ Open `index.html` in a browser, or visit the GitHub Pages site. Tick topics as y
 | 6 | AI engineering: LLM features, RAG, evals, agents and MCP, open models, AI-assisted development |
 | 7 | Craft and career: maintainability, architecture, product thinking, leadership, interviews, certifications |
 
+## Tech choices: do you need all of them?
+
+No. A "Tech choices at a glance" table and a box in each module give, for every area (frontend framework, database, cloud, queue, vector store, agent framework and more):
+
+- **Go deep**: the recommended option, for example React + Next.js
+- **Learn next**: only when a job or project asks for it, for example Angular
+- **Just know it**: understand what it is and when it's used, for example Vue, Svelte
+
 ## The capstone
 
 Grow one product, **Slotly** (a booking marketplace with an AI assistant), through every phase instead of building many toy apps. It becomes your portfolio and your interview story.
